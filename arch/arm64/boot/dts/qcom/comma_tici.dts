@@ -135,13 +135,18 @@
   qcom,dsi-pref-prim-pan = <&dsi_ss_fhd_ea8074_cmd>;
 };
 
-/* Re-enable PCIe for comma 3 NVMe (disabled in comma_common.dtsi for 3X/four) */
-&pcie0 {
+/* Re-enable PCIe1 for comma 3 NVMe (pcie0 is unused; both disabled in comma_common.dtsi for 3X/four) */
+&pcie1 {
   status = "ok";
 };
 
-&pcie1 {
-  status = "ok";
+/* Free unused secure-DRM / BT-slimbus apps_smmu context banks so NVMe + sde_rotator fit within 45 CBs */
+&smmu_rot_sec {
+  status = "disabled";
+};
+
+&slim_qca {
+  status = "disabled";
 };
 
 /* Board definition */
